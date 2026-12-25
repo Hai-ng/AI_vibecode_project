@@ -13,3 +13,7 @@
 @media(max-width:1000px){nav .wrap{column-gap:12px}}
 @media(max-width:760px){nav .wrap{column-gap:20px}h2,h3{overflow-wrap:anywhere}}
 @media(max-width:380px){.bar{gap:5px}.logo{gap:5px}.logo svg{width:28px}.logo b{font-size:16px}}
+@media(max-width:760px){.account{width:46px;padding:0}.account span{display:none}nav .menu-account{display:block;font-weight:600;color:var(--od)}}
+@media(max-width:1000px){.search .btn{padding-inline:16px}}
+@media(min-width:761px) and (max-width:900px){.search .btn span{display:none}.search .btn svg{display:block}}
+@media(max-width:760px){.bar .theme{display:none}.menu-theme{display:block}}

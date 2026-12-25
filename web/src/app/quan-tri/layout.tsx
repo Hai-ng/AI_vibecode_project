@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { logout } from "@/actions/account";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Tabs } from "@/components/nav";
 import { requireStaff } from "@/lib/auth";
 import { get } from "@/lib/db";
@@ -20,7 +21,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   ];
   return (
     <>
-      <header className="admintop"><div className="wrap"><b>Quản trị Fox Shop</b><div className="links"><span>{u.name} ({admin ? "Quản trị viên" : "Nhân viên"})</span><Link href="/">Xem trang bán hàng</Link><Link href="/tai-khoan">Tài khoản</Link><form action={logout}><button>Đăng xuất</button></form></div></div></header>
+      <header className="admintop"><div className="wrap"><b>Quản trị Fox Shop</b><div className="links"><ThemeToggle className="" /><span>{u.name} ({admin ? "Quản trị viên" : "Nhân viên"})</span><Link href="/">Xem trang bán hàng</Link><Link href="/tai-khoan">Tài khoản</Link><form action={logout}><button>Đăng xuất</button></form></div></div></header>
       <main className="wrap page withside admin"><Tabs links={links} label="Quản trị" /><div>{children}</div></main>
     </>
   );

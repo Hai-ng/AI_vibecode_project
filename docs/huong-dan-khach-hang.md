@@ -110,9 +110,10 @@ Vào **Tài khoản → Đánh giá**, chọn số sao, viết nhận xét rồi
 ![Viết đánh giá](images/danh-gia.jpg)
 
 ## Tài khoản và sản phẩm yêu thích
-- **Đăng ký:** bấm biểu tượng hình người, chọn **Đăng ký**, điền thông tin. Mật khẩu ít nhất 8 ký tự.
+- **Đăng ký:** bấm nút **Đăng nhập** ở góc trên bên phải (trên điện thoại là biểu tượng hình người, hoặc trong menu ☰), chọn **Đăng ký**, điền thông tin. Mật khẩu ít nhất 8 ký tự.
 - **Quên mật khẩu:** ở trang đăng nhập, chọn **Quên mật khẩu** và nhập email. Liên kết có hiệu lực 30 phút.
 - **Sổ địa chỉ:** vào **Tài khoản → Hồ sơ, địa chỉ → Thêm địa chỉ mới**. Địa chỉ mặc định được điền sẵn khi thanh toán.
+- **Chế độ sáng, tối:** bấm biểu tượng mặt trăng cạnh ô tìm kiếm; trên điện thoại, mở menu ☰ và chọn **Chế độ tối**. Bấm lại để về chế độ sáng.
 - **Yêu thích:** đăng nhập rồi bấm hình trái tim ở sản phẩm. Xem lại bằng biểu tượng trái tim trên đầu trang.
 
 ## Tư vấn và đặt lịch căng vợt

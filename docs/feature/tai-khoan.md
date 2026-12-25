@@ -41,3 +41,4 @@ Cho khách đăng ký, đăng nhập, đặt lại mật khẩu và lưu thông 
 | Ngày | Thay đổi |
 |---|---|
 | 2026-12-25 | Viết tài liệu cho tính năng đã có |
+| 2026-12-25 | Nút **Đăng nhập** có chữ ở đầu trang; sau khi đăng nhập đổi thành **Tài khoản** hoặc **Quản trị**. Điện thoại hiện biểu tượng và thêm mục cùng tên trong menu |

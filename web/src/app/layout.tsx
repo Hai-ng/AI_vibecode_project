@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import { Archivo, Be_Vietnam_Pro } from "next/font/google";
 import { demo, siteUrl } from "@/lib/config";
 import "@/styles/base.css";
@@ -18,9 +19,10 @@ export const metadata: Metadata = {
   description: "Vợt, giày, balo và phụ kiện cầu lông. Đan cước theo yêu cầu, tư vấn theo trình độ và lối chơi.",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const theme = (await cookies()).get("sc_theme")?.value === "dark" ? "dark" : "light";
   return (
-    <html lang="vi" data-scroll-behavior="smooth" className={`${head.variable} ${body.variable}`}>
+    <html lang="vi" data-theme={theme} data-scroll-behavior="smooth" className={`${head.variable} ${body.variable}`}>
       {/* Tiện ích trình duyệt như Grammarly chèn thuộc tính vào body trước khi React chạy */}
       <body suppressHydrationWarning>{children}</body>
     </html>

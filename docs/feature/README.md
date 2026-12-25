@@ -19,4 +19,5 @@ Mỗi tính năng một file, chép từ [_mau.md](_mau.md). Quy tắc cập nh�
 | [Kho hàng](kho-hang.md) | UC15 | Hoàn thành | 2026-12-25 |
 | [Voucher và flash sale](khuyen-mai.md) | UC16 | Hoàn thành | 2026-12-25 |
 | [Báo cáo doanh thu](bao-cao.md) | UC17 | Hoàn thành | 2026-12-25 |
+| [Chế độ sáng, tối](che-do-sang-toi.md) | không có | Hoàn thành | 2026-12-25 |
 | [Trang chủ và trang nội dung](trang-noi-dung.md) | không có | Hoàn thành | 2026-12-25 |

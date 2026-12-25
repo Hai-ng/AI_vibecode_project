@@ -16,7 +16,9 @@ Dành cho nhân viên và quản trị viên cửa hàng. Ảnh chụp dùng d�
 - [Xử lý tình huống](#xử-lý-tình-huống)
 
 ## Đăng nhập và phân quyền
-Mở `/quan-tri` (trên máy đang chạy web: http://localhost:3000/quan-tri), hoặc bấm biểu tượng hình người ở trang bán hàng rồi đăng nhập.
+Mở `/quan-tri` (trên máy đang chạy web: http://localhost:3000/quan-tri), hoặc bấm nút **Đăng nhập** ở trang bán hàng. Đăng nhập xong, nút này đổi thành **Quản trị**.
+
+Muốn đổi nền sáng hoặc tối, bấm biểu tượng mặt trăng hoặc mặt trời ở thanh trên cùng.
 
 | Việc | Nhân viên | Quản trị viên |
 |---|:---:|:---:|

@@ -3,14 +3,15 @@ import { BarChart3, CalendarClock, ClipboardList, Grid3x3, Heart, MapPin, Menu, 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { ThemeToggle } from "./theme-toggle";
 
-export function Nav({ links, children }: { links: (readonly [string, string])[]; children: React.ReactNode }) {
+export function Nav({ links, account, children }: { links: (readonly [string, string])[]; account: readonly [string, string]; children: React.ReactNode }) {
   const path = usePathname(), [open, set] = useState(false);
   return (
     <>
       <div className="bar wrap"><button className="icon burger" aria-label="Menu" aria-controls="nav" aria-expanded={open} onClick={() => set(!open)}><Menu aria-hidden="true" /></button>{children}</div>
       <nav id="nav" className={open ? "open" : ""} aria-label="Menu chính" onClick={() => set(false)}>
-        <div className="wrap">{links.map(([to, t]) => <Link key={to} href={to} className={path === to || (to !== "/" && path.startsWith(to + "/")) ? "on" : ""}>{t}</Link>)}</div>
+        <div className="wrap">{links.map(([to, t]) => <Link key={to} href={to} className={path === to || (to !== "/" && path.startsWith(to + "/")) ? "on" : ""}>{t}</Link>)}<Link className="menu-account" href={account[0]}>{account[1]}</Link><ThemeToggle className="menu-theme" label /></div>
       </nav>
     </>
   );
