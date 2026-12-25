@@ -1,0 +1,15 @@
+/* Thẻ sản phẩm */
+.head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.card{position:relative;display:flex;flex-direction:column}
+.card .im{display:block;width:100%;border:0;padding:0;background:var(--t);border-radius:20px;overflow:hidden;transition:box-shadow .25s}.card:hover .im{box-shadow:var(--shadow)}
+.card .im svg{width:100%;transition:transform .4s cubic-bezier(.2,.8,.2,1)}.card:hover .im svg{transform:scale(1.070) rotate(-3deg)}
+.tag{position:absolute;top:10px;left:10px;display:flex;gap:6px;pointer-events:none}
+.tag b{font-size:13px;line-height:1;padding:6px 9px;border-radius:99px;background:var(--red);color:#fff}.tag .hot{background:var(--g);color:#fff}
+.fav{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;background:none;display:grid;place-items:center}
+.fav svg{width:25px;fill:#fff;stroke:var(--od);stroke-width:2}.fav[aria-pressed=true] svg{fill:var(--red);stroke:var(--red)}
+.card h3{font:600 15px/1.450 var(--body),sans-serif;margin:12px 0 6px}
+.price{margin-top:auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}.price b{color:var(--od);font-size:19px}.price s{color:var(--mut);font-size:14px}
+.add{margin-top:12px;min-height:44px;border:1.500px solid var(--ink);border-radius:99px;background:#fff;font-weight:600;transition:background .15s,color .15s}.add:hover{background:var(--ink);color:#fff}
+.chipset{font-size:14px;color:var(--mut);margin:0 0 6px}
+.detail .racket{aspect-ratio:1;min-height:0}.detail .hint{top:auto;bottom:14px;right:14px;background:#fffc;color:var(--ink)}
+.detail .stage{inset:0 0 34px}

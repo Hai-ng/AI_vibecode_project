@@ -1,0 +1,284 @@
+[
+  {
+    "id": "vot",
+    "name": "Vợt cầu lông",
+    "art": "racket",
+    "items": [
+      [
+        "Vợt Yonex Astrox 100ZZ",
+        "Yonex",
+        5590000,
+        6700000,
+        1,
+        "#1c2b63",
+        "#e33b3b",
+        "Nặng đầu, thân rất cứng. Dành cho người chơi tấn công có lực cổ tay tốt."
+      ],
+      [
+        "Vợt Yonex Astrox 100 Tour VA",
+        "Yonex",
+        3150000,
+        4050000,
+        1,
+        "#7a1230",
+        "#f2b134",
+        "Nặng đầu, thiên về đập cầu từ cuối sân."
+      ],
+      [
+        "Vợt Lining Axforce 100",
+        "Lining",
+        5300000,
+        0,
+        0,
+        "#b98a2c",
+        "#23201d",
+        "Thiên công, thân cứng. Hợp với người chơi đã có kỹ thuật."
+      ],
+      [
+        "Vợt Lining Axforce 90",
+        "Lining",
+        4420000,
+        5100000,
+        0,
+        "#d8262c",
+        "#1f1f24",
+        "Thiên công, cho cú đập nặng và cắm."
+      ],
+      [
+        "Vợt Victor DriveX 12",
+        "Victor",
+        4300000,
+        0,
+        0,
+        "#0f7c8a",
+        "#f4f4f4",
+        "Cân bằng giữa công và thủ, hợp với lối chơi toàn diện."
+      ],
+      [
+        "Vợt Yonex Nanoflare 1000Z",
+        "Yonex",
+        4890000,
+        5400000,
+        0,
+        "#e8c61a",
+        "#1d1d20",
+        "Nhẹ đầu, ra vợt nhanh. Hợp với đánh đôi và phản tạt."
+      ]
+    ]
+  },
+  {
+    "id": "giay",
+    "name": "Giày cầu lông",
+    "art": "shoe",
+    "items": [
+      [
+        "Giày Yonex Power Cushion 65Z",
+        "Yonex",
+        2580000,
+        0,
+        1,
+        "#ffffff",
+        "#e2571e",
+        "Đệm êm, ổn định. Dễ hợp với nhiều kiểu chân."
+      ],
+      [
+        "Giày Yonex Comfort Z3",
+        "Yonex",
+        2850000,
+        0,
+        0,
+        "#2b2b31",
+        "#f0600a",
+        "Ưu tiên êm ái cho các buổi tập dài."
+      ],
+      [
+        "Giày Yonex Aerus Z",
+        "Yonex",
+        1950000,
+        2680000,
+        0,
+        "#7fd6d0",
+        "#5c3fa3",
+        "Nhẹ, dành cho người di chuyển nhiều."
+      ],
+      [
+        "Giày Victor S82",
+        "Victor",
+        1520000,
+        0,
+        0,
+        "#28346e",
+        "#f2b134",
+        "Thiên về tốc độ và đổi hướng linh hoạt."
+      ],
+      [
+        "Giày Lining AYTU025",
+        "Lining",
+        1200000,
+        1450000,
+        0,
+        "#f4f4f4",
+        "#1f1f24",
+        "Lựa chọn tầm trung để tập luyện hằng tuần."
+      ],
+      [
+        "Giày Yonex Velo 200",
+        "Yonex",
+        649000,
+        778000,
+        1,
+        "#23304a",
+        "#d9e021",
+        "Đôi giày đầu tiên cho người mới chơi."
+      ]
+    ]
+  },
+  {
+    "id": "balo",
+    "name": "Balo cầu lông",
+    "art": "bag",
+    "items": [
+      [
+        "Balo Victor BR9015",
+        "Victor",
+        1230000,
+        1560000,
+        1,
+        "#e9e4f5",
+        "#7b56b8",
+        "Balo dáng đứng, có ngăn để vợt."
+      ],
+      [
+        "Balo Victor BR5043",
+        "Victor",
+        1050000,
+        1260000,
+        0,
+        "#1f6b5c",
+        "#f2f2f2",
+        "Gọn, dùng được cả khi đi làm lẫn đi tập."
+      ],
+      [
+        "Balo Lining ABSW235",
+        "Lining",
+        850000,
+        0,
+        0,
+        "#25262b",
+        "#e33b3b",
+        "Màu tối dễ phối, đựng được vợt và đồ tập."
+      ],
+      [
+        "Balo Lining ABSV133",
+        "Lining",
+        850000,
+        1050000,
+        0,
+        "#3f78c9",
+        "#ffffff",
+        "Nhiều ngăn nhỏ cho phụ kiện."
+      ],
+      [
+        "Balo Yonex BAG926",
+        "Yonex",
+        889000,
+        1060000,
+        0,
+        "#c4122f",
+        "#25262b",
+        "Dáng thể thao, quai đeo có đệm."
+      ],
+      [
+        "Balo Kumpoo cơ bản",
+        "Kumpoo",
+        420000,
+        0,
+        0,
+        "#f0a81c",
+        "#28346e",
+        "Nhẹ, giá dễ chịu cho người mới tập."
+      ]
+    ]
+  },
+  {
+    "id": "quan-ao",
+    "name": "Quần áo cầu lông",
+    "art": "shirt",
+    "items": [
+      [
+        "Áo cầu lông Yonex nam",
+        "Yonex",
+        390000,
+        0,
+        0,
+        "#e33b3b",
+        "#ffffff",
+        "Vải thể thao thoáng, nhanh khô."
+      ],
+      [
+        "Áo cầu lông Victor nữ",
+        "Victor",
+        350000,
+        420000,
+        0,
+        "#2f9fc4",
+        "#ffffff",
+        "Phom gọn, co giãn khi vung vợt."
+      ]
+    ]
+  },
+  {
+    "id": "qua-cau",
+    "name": "Quả cầu lông",
+    "art": "shuttle",
+    "items": [
+      [
+        "Quả cầu lông Hải Yến (ống 12)",
+        "Hải Yến",
+        290000,
+        0,
+        1,
+        "#ffffff",
+        "#2c9a57",
+        "Cầu lông vũ cho tập luyện và phong trào."
+      ],
+      [
+        "Quả cầu lông Thành Công (ống 12)",
+        "Thành Công",
+        275000,
+        0,
+        1,
+        "#ffffff",
+        "#c4122f",
+        "Cầu lông vũ, đường bay ổn định."
+      ]
+    ]
+  },
+  {
+    "id": "phu-kien",
+    "name": "Phụ kiện cầu lông",
+    "art": "grip",
+    "items": [
+      [
+        "Cuốn cán Yonex AC102",
+        "Yonex",
+        110000,
+        0,
+        0,
+        "#e8d21a",
+        "#8c7b00",
+        "Cuốn cán PU mềm, bám tay."
+      ],
+      [
+        "Cuốn cán Victor trơn",
+        "Victor",
+        45000,
+        60000,
+        0,
+        "#4d7fe0",
+        "#1c3a80",
+        "Mỏng, giữ cảm giác cầm cán."
+      ]
+    ]
+  }
+]

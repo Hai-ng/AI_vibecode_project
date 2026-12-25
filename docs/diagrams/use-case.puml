@@ -1,0 +1,82 @@
+@startuml use-case
+title Use case tổng quát: hệ thống Fox Shop
+left to right direction
+skinparam defaultFontName Arial
+skinparam packageStyle rectangle
+skinparam nodesep 16
+skinparam ranksep 80
+skinparam usecase {
+  BackgroundColor #FFF1E7
+  BorderColor #C24500
+}
+
+actor "Khách vãng lai\n(Guest)" as Guest
+actor "Khách hàng\n(Customer)" as Customer
+actor "Nhân viên\n(Staff)" as Staff
+actor "Quản trị viên\n(Admin)" as Admin
+actor "Cổng thanh toán\n(VNPay, MoMo, thẻ)" as Pay <<hệ thống ngoài>>
+actor "Đơn vị vận chuyển\n(GHN, GHTK)" as Ship <<hệ thống ngoài>>
+
+' Khách hàng làm được mọi việc của khách vãng lai; quản trị viên làm được mọi việc của nhân viên
+Guest <|- Customer
+Staff <|- Admin
+
+rectangle "Hệ thống Fox Shop" {
+  package "Tài khoản" {
+    usecase "UC01 Đăng ký, đăng nhập,\nquên mật khẩu" as UC01
+    usecase "UC02 Quản lý thông tin cá nhân\nvà sổ địa chỉ" as UC02
+  }
+  package "Khám phá sản phẩm" {
+    usecase "UC03 Tìm kiếm và lọc sản phẩm" as UC03
+    usecase "UC04 Xem chi tiết sản phẩm\nvà đánh giá" as UC04
+    usecase "UC05 So sánh thông số\ngiữa các cây vợt" as UC05
+  }
+  package "Mua sắm" {
+    usecase "UC06 Thêm vào giỏ hàng\n(kèm đan cước, quấn cán)" as UC06
+    usecase "UC07 Quản lý giỏ hàng\nvà áp dụng voucher" as UC07
+    usecase "UC08 Đặt hàng và thanh toán" as UC08
+    usecase "UC09 Theo dõi đơn hàng\nvà yêu cầu đổi trả" as UC09
+    usecase "UC10 Quản lý danh sách yêu thích" as UC10
+  }
+  package "Tương tác và hậu mãi" {
+    usecase "UC11 Đánh giá, bình luận\nsản phẩm đã mua" as UC11
+    usecase "UC12 Yêu cầu tư vấn chọn vợt,\nđặt lịch căng vợt" as UC12
+  }
+  package "Quản trị" {
+    usecase "UC13 Quản lý danh mục\nvà sản phẩm" as UC13
+    usecase "UC14 Quản lý đơn hàng\nvà tiến độ đan cước" as UC14
+    usecase "UC15 Quản lý kho hàng" as UC15
+    usecase "UC16 Quản lý khuyến mãi,\nvoucher, flash sale" as UC16
+    usecase "UC17 Xem báo cáo doanh thu,\nthống kê bán chạy" as UC17
+    usecase "UC18 Quản lý lịch hẹn căng vợt" as UC18
+    usecase "UC19 Xác nhận đã nhận\nchuyển khoản" as UC19
+  }
+}
+
+Guest -- UC01
+Guest -- UC03
+Guest -- UC04
+Guest -- UC05
+Guest -- UC06
+Guest -- UC07
+Guest -- UC12
+Guest -- UC08 : mua nhanh
+
+Customer -- UC02
+Customer -- UC08
+Customer -- UC09
+Customer -- UC10
+Customer -- UC11
+
+UC14 -- Staff
+UC15 -- Staff
+UC13 -- Admin
+UC16 -- Admin
+UC17 -- Admin
+UC18 -- Admin
+UC19 -- Admin
+
+UC08 -- Pay
+UC08 -- Ship
+UC09 -- Ship
+@enduml

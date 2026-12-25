@@ -1,0 +1,29 @@
+@startuml uc06-them-vot-dan-cuoc
+title UC06: Thêm vợt vào giỏ kèm dịch vụ đan cước
+skinparam defaultFontName Arial
+|Người dùng|
+start
+note right: Tiền điều kiện: đang ở trang\nchi tiết một cây vợt còn hàng
+:Chọn phiên bản (trọng lượng, chu vi cán)
+ví dụ 4U/G5;
+|Hệ thống|
+:Hiển thị dịch vụ đi kèm;
+|Người dùng|
+if (Đan cước?) then (có)
+  :Chọn loại cước
+  (BG65, Exbolt 63...);
+  :Chọn mức căng 9 đến 13 kg
+  (mặc định theo khuyến nghị của hãng);
+  |Hệ thống|
+  :Cộng tiền cước vào tạm tính;
+else (không đan)
+endif
+|Người dùng|
+:Chọn thêm (nếu cần):
+quấn cán miễn phí, sơn logo;
+:Nhấn "Thêm vào giỏ hàng";
+|Hệ thống|
+:Lưu sản phẩm kèm cấu hình đan cước vào giỏ;
+:Cập nhật số lượng trên biểu tượng giỏ;
+stop
+@enduml

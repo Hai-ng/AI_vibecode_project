@@ -1,0 +1,67 @@
+@startuml uc08-dat-hang-thanh-toan
+title UC08: Đặt hàng và thanh toán
+skinparam defaultFontName Arial
+|Khách hàng|
+start
+note right: Tiền điều kiện: giỏ có ít nhất 1 sản phẩm,\nđã đăng nhập hoặc chọn mua nhanh
+:Nhấn "Thanh toán";
+:Chọn hoặc nhập địa chỉ, số điện thoại,
+email nếu mua nhanh;
+:Chọn đơn vị vận chuyển;
+|Hệ thống|
+:Tính phí giao hàng;
+|Khách hàng|
+if (Có mã giảm giá?) then (có)
+  :Nhập mã;
+  |Hệ thống|
+  :Kiểm tra điều kiện,
+  cập nhật tổng tiền;
+else (không)
+endif
+|Khách hàng|
+:Chọn cách thanh toán
+(COD, chuyển khoản, VNPay/MoMo);
+:Nhấn "Xác nhận đặt hàng";
+|Hệ thống|
+if (Đủ hàng?) then (không)
+  :Báo rõ sản phẩm không đủ số lượng;
+  |Khách hàng|
+  :Điều chỉnh giỏ hàng;
+  stop
+else (có)
+endif
+|Hệ thống|
+:Tạo đơn hàng, trừ tồn kho;
+if (Cách thanh toán?) then (COD)
+else (trả trước)
+  :Đơn ở trạng thái "Chờ thanh toán",
+  giữ hàng 30 phút;
+  if (Chuyển khoản?) then (có)
+    |Khách hàng|
+    :Chuyển tiền, nhấn
+    "Tôi đã chuyển khoản";
+    |Hệ thống|
+    :Đơn ở trạng thái
+    "Chờ xác nhận chuyển khoản",
+    dừng đếm giờ;
+    |Quản trị viên|
+    :UC19: đối chiếu và
+    xác nhận đã nhận tiền;
+  else (VNPay/MoMo)
+    |Cổng thanh toán|
+    :Xử lý giao dịch
+    (thất bại: khách được thử lại
+    trong 30 phút);
+  endif
+  |Hệ thống|
+  if (Đã nhận tiền?) then (không)
+    :Hủy đơn, hoàn tồn kho;
+    stop
+  else (có)
+  endif
+endif
+|Hệ thống|
+:Đơn ở trạng thái "Chờ xác nhận";
+:Gửi email xác nhận;
+stop
+@enduml

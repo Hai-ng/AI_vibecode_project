@@ -1,0 +1,45 @@
+@startuml csdl
+title Quan hệ giữa các bảng dữ liệu
+hide circle
+hide members
+skinparam defaultFontName Arial
+skinparam linetype polyline
+entity users
+entity addresses
+entity categories
+entity products
+entity variants
+entity stock_moves
+entity flash_sales
+entity strings
+entity carts
+entity cart_items
+entity vouchers
+entity orders
+entity order_items
+entity returns
+entity reviews
+entity wishlist
+entity bookings
+entity consults
+users ||--o{ addresses
+users |o--o{ orders
+users ||--o{ wishlist
+users ||--o{ reviews
+categories ||--o{ products
+products ||--o{ variants
+products ||--o{ flash_sales
+products ||--o{ wishlist
+products ||--o{ reviews
+variants ||--o{ stock_moves
+variants ||--o{ cart_items
+variants ||--o{ order_items
+strings |o--o{ cart_items
+carts ||--o{ cart_items
+vouchers |o..o{ carts : mã
+vouchers |o..o{ orders : mã
+orders ||--|{ order_items
+order_items ||--o| returns
+order_items ||--o| reviews
+note bottom of bookings : bookings và consults đứng riêng,\nkhông gắn với tài khoản hay đơn hàng
+@enduml

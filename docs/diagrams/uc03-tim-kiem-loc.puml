@@ -1,0 +1,33 @@
+@startuml uc03-tim-kiem-loc
+title UC03: Tìm kiếm và lọc sản phẩm
+skinparam defaultFontName Arial
+|Người dùng|
+start
+:Chọn danh mục hoặc nhập từ khóa;
+repeat
+  :Chọn bộ lọc;
+  note right
+    Thương hiệu: Yonex, Lining, Victor...
+    Trọng lượng: 3U, 4U, 5U
+    Chu vi cán: G5, G6
+    Điểm cân bằng: nặng đầu, cân bằng, nhẹ đầu
+    Độ cứng đũa: dẻo, trung bình, cứng
+    Khoảng giá
+  end note
+  |Hệ thống|
+  :Truy vấn cơ sở dữ liệu;
+  if (Có sản phẩm khớp?) then (có)
+    :Hiển thị danh sách sản phẩm;
+    |Người dùng|
+    :Sắp xếp (nếu cần) theo giá tăng/giảm,
+    bán chạy hoặc mới nhất;
+  else (không)
+    |Hệ thống|
+    :Báo "Không tìm thấy sản phẩm phù hợp";
+    :Gợi ý sản phẩm phổ biến
+    và nút Xóa bộ lọc;
+  endif
+  |Người dùng|
+repeat while (Đổi hoặc xóa bộ lọc?) is (có) not (không)
+stop
+@enduml

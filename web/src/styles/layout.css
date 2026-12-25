@@ -1,0 +1,24 @@
+/* Đầu trang, menu, tìm kiếm */
+.top{position:sticky;top:0;z-index:20;background:#ffffffe0;backdrop-filter:blur(16px) saturate(1.600);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;padding-block:10px}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto;flex:none;font:800 25px/1.200 var(--head),sans-serif;white-space:nowrap}.logo svg{width:42px}
+.search{position:relative;flex:0 1 720px;display:flex;margin-right:auto;background:var(--soft);border-radius:99px;transition:box-shadow .2s}.search:focus-within{box-shadow:0 0 0 2px var(--ink)}.search input:focus-visible{outline:0}
+.search input{flex:1;border:0;background:none;padding:0 20px;height:46px;border-radius:99px}
+.icon{position:relative;flex:none;width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:#fff;transition:border-color .15s,background .15s}
+.icon:hover{border-color:var(--ink);background:var(--soft)}
+.icon svg,.call svg{width:23px;fill:none;stroke:var(--ink);stroke-width:1.900;stroke-linecap:round;stroke-linejoin:round}
+.icon i{position:absolute;top:-5px;right:-5px;min-width:21px;padding:0 5px;border-radius:99px;background:var(--red);color:#fff;font:600 13px/21px var(--body),sans-serif}
+.burger{display:none}
+nav .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:0 clamp(14px,2.2vw,40px)}
+nav a{white-space:nowrap;padding:11px 0;font-weight:500;font-size:15px;border-bottom:3px solid transparent}nav a:hover,nav a.on{color:var(--od);border-color:var(--o)}
+
+/* Chân trang, nút gọi nổi */
+footer{background:var(--deep);color:#c3cde0;padding-block:44px 90px}footer .wrap:first-child{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+footer h3{color:#fff;margin-bottom:10px}footer a{display:block;padding:7px 0;border:0;background:none;color:inherit;text-align:left}footer a:hover{color:var(--y)}
+.note{font-size:14px;margin-top:28px;padding-top:18px;border-top:1px solid #ffffff2e}
+.call{position:fixed;right:18px;bottom:18px;z-index:10;width:58px;height:58px;border-radius:50%;background:var(--od);display:grid;place-items:center;box-shadow:0 6px 20px #0005}.call svg{stroke:#fff}
+
+/* Giỏ hàng nhanh hiện sau khi thêm sản phẩm */
+.mini{position:absolute;z-index:30;top:calc(100% + 10px);right:max(16px,(100vw - 1240px)/2);width:min(360px,100vw - 32px);display:grid;gap:14px;background:#fff;border-radius:20px;padding:18px;box-shadow:var(--shadow),0 0 0 1px var(--line)}
+.mini p{margin:0}.mini .ok{display:flex;gap:8px;align-items:center;font-weight:600;color:#0a5a40;padding-right:36px}.mini .close{position:absolute;top:8px;right:8px;width:44px;height:44px;display:grid;place-items:center;border:0;background:none;border-radius:50%}.mini .close:hover{background:var(--soft)}
+.mini .row{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center}.mini .row>span,.mini img{width:72px;aspect-ratio:1;object-fit:cover;background:var(--soft);border-radius:14px}.mini .row b{line-height:1.4}.mini .sub{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px}
