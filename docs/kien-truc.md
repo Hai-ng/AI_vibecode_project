@@ -1,7 +1,7 @@
 # Kiến trúc
 
 ## Công nghệ
-Next.js 16 (App Router, Server Actions), React 19, TypeScript. SQLite qua `node:sqlite` có sẵn trong Node, không dùng ORM. CSS thuần, không dùng bộ giao diện dựng sẵn. `three` và `@react-three/fiber` vẽ vợt 3D (chỉ tải ở trang chủ và trang vợt chưa có ảnh, khi máy hỗ trợ WebGL 2), `motion` cho chuyển động, `lucide-react` cho biểu tượng, `ViewTransition` của React cho chuyển ảnh giữa hai trang. `nodemailer` để gửi email.
+Next.js 16 (App Router, Server Actions), React 19, TypeScript. SQLite qua `node:sqlite` có sẵn trong Node, không dùng ORM; bản trên Vercel dùng Turso qua `libsql` với cùng cách gọi đồng bộ (`src/lib/db.ts`). CSS thuần, không dùng bộ giao diện dựng sẵn. `three` và `@react-three/fiber` vẽ vợt 3D (chỉ tải ở trang chủ và trang vợt chưa có ảnh, khi máy hỗ trợ WebGL 2), `motion` cho chuyển động, `lucide-react` cho biểu tượng, `ViewTransition` của React cho chuyển ảnh giữa hai trang. `nodemailer` để gửi email.
 
 Mọi trang dựng ở máy chủ khi có yêu cầu. Trình duyệt không gọi API riêng: trang đọc thẳng cơ sở dữ liệu, thao tác ghi đi qua server action.
 

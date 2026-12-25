@@ -63,6 +63,8 @@ CREATE TABLE IF NOT EXISTS bookings(
   id INTEGER PRIMARY KEY, store TEXT NOT NULL, at INTEGER NOT NULL, string_name TEXT NOT NULL, tension REAL NOT NULL, name TEXT NOT NULL, phone TEXT NOT NULL,
   status TEXT NOT NULL DEFAULT 'new' CHECK(status IN('new','accepted','waiting','doing','done','rejected')), created_at INTEGER NOT NULL);
 
+-- Ảnh sản phẩm khi chạy trên Turso; chạy bằng file thì ảnh nằm trong data/uploads
+CREATE TABLE IF NOT EXISTS images(name TEXT PRIMARY KEY, data BLOB NOT NULL);
 DROP VIEW IF EXISTS product_view;
 -- cur_price: giá đang bán (có tính flash sale); was_price: giá gạch ngang
 CREATE VIEW product_view AS

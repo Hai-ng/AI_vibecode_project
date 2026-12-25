@@ -39,3 +39,4 @@ Cập nhật hàng bán mà không cần sửa mã nguồn.
 | Ngày | Thay đổi |
 |---|---|
 | 2026-12-25 | Viết tài liệu cho tính năng đã có |
+| 2026-12-25 | Khi chạy với Turso, ảnh lưu trong bảng `images`, tối đa 4 MB; chạy bằng file vẫn lưu ở `data/uploads`, tối đa 5 MB |

@@ -1,7 +1,11 @@
 import "server-only";
 const dev = process.env.NODE_ENV !== "production";
-/** Bản xem thử (Vercel): dữ liệu mẫu, không lưu lâu dài. Không dùng để bán hàng. */
-export const demo = () => process.env.VERCEL === "1" || process.env.DEMO === "1";
+/** Dữ liệu nằm trên Turso (SQLite qua mạng) thay vì file trên máy */
+export const onTurso = () => !!process.env.TURSO_DATABASE_URL;
+/** Chạy trên Vercel mà không có Turso: dữ liệu chỉ nằm ở thư mục tạm */
+export const tempData = () => !onTurso() && (process.env.VERCEL === "1" || process.env.DEMO === "1");
+/** Hiện dòng báo chạy thử và chặn công cụ tìm kiếm. Đặt SHOP_LIVE=1 khi đã thay hết dữ liệu mẫu và bán thật. */
+export const demo = () => (process.env.VERCEL === "1" || process.env.DEMO === "1") && process.env.SHOP_LIVE !== "1";
 export const siteUrl = () => (process.env.SITE_URL || "http://localhost:3000").replace(/\/$/, "");
 /** Cổng thanh toán giả lập để chạy thử. VNPay/MoMo thật cần mã merchant và chưa được nối. */
 export const demoPay = () => dev || process.env.PAYMENT_DEMO === "1";

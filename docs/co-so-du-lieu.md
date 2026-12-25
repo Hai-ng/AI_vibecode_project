@@ -45,3 +45,6 @@ Trạng thái khác:
 - Không xóa sản phẩm hoặc phiên bản đã có trong đơn; đặt `active = 0` cho sản phẩm.
 - `schema.sql` chỉ tạo bảng chưa có. Thêm hoặc đổi cột của bảng đã có phải viết `ALTER TABLE` riêng và sao lưu trước.
 - `shop.db-wal` và `shop.db-shm` chứa dữ liệu mới nhất, không được xóa khi web đang chạy.
+
+## Bảng `images`
+Chỉ dùng khi chạy với Turso: `name` (tên file ảnh) và `data` (nội dung ảnh). Chạy bằng file thì ảnh nằm trong `data/uploads`.

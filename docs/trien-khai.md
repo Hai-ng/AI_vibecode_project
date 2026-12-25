@@ -4,7 +4,7 @@
 
 ## Yêu cầu
 - VPS có ổ đĩa bền vững, Node.js 24 trở lên, tên miền trỏ về VPS.
-- Không dùng được Vercel hay Netlify, vì các nền tảng này không giữ file SQLite.
+- Cách này dùng file SQLite. Vercel không giữ được file nên phải đi kèm Turso, xem mục "Chạy trên Vercel và Turso" bên dưới.
 - HTTPS là bắt buộc: ở bản chạy thật, cookie đăng nhập và giỏ hàng chỉ gửi qua HTTPS.
 
 ## Biến môi trường
@@ -80,12 +80,16 @@ Chép thêm `data/uploads` và cất bản sao ở máy khác. Bản sao chứa 
 | "database is locked" | Đóng DB Browser hoặc lưu thay đổi đang mở |
 | Quên mật khẩu quản trị | `npm run tai-khoan -- email admin` |
 
-## Bản xem thử trên Vercel
-Địa chỉ: https://vibeweb-foxshop.vercel.app (dự án `vibeweb-foxshop`). Chỉ để xem giao diện, **không dùng để bán hàng**.
+## Chạy trên Vercel và Turso
+Địa chỉ: https://vibeweb-foxshop.vercel.app (dự án Vercel `vibeweb-foxshop`, cơ sở dữ liệu Turso `foxshop-db`, gói Starter 0đ, đặt ở Tokyo).
 
-- Khi có biến `VERCEL=1` hoặc `DEMO=1`, web dùng thư mục tạm và chép dữ liệu mẫu `web/db/demo/shop.db` (tạo lúc build) vào đó. Mỗi trang cho khách có dòng báo bản xem thử, và web chặn công cụ tìm kiếm.
-- Vercel có thể chạy nhiều máy chủ cùng lúc, mỗi máy có dữ liệu riêng. Vì vậy giỏ hàng, đăng nhập và đơn hàng lúc có lúc mất. Xem sản phẩm, lọc, đọc bài thì bình thường.
-- Muốn bán thật trên Vercel phải chuyển sang cơ sở dữ liệu và nơi lưu ảnh dùng chung qua mạng, hoặc đưa web lên VPS theo các bước ở trên.
-- Biến trên Vercel: `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `SITE_URL`, `PAYMENT_DEMO`. Đổi biến xong phải deploy lại.
-- Deploy lại: trong `web/`, chạy `npx.cmd vercel deploy --prod`. Đẩy lên GitHub không tự deploy.
+- **Dữ liệu:** có biến `TURSO_DATABASE_URL` thì web dùng Turso qua thư viện `libsql`; không có thì dùng file SQLite. Dữ liệu trên mạng và trên máy là hai bản riêng.
+- **Ảnh sản phẩm:** lưu trong bảng `images` trên Turso, tối đa 4 MB mỗi ảnh.
+- **Lệnh build** (`npm run build:vercel`): tạo bảng còn thiếu, chỉ nạp dữ liệu mẫu khi chưa có sản phẩm nào. Deploy lại không ghi đè dữ liệu.
+- **Sửa cột của bảng đã có:** build không tự làm, phải chạy lệnh `ALTER TABLE` trên Turso trước khi deploy.
+- **Dòng báo "Bản chạy thử"** và việc chặn công cụ tìm kiếm tắt khi đặt `SHOP_LIVE=1`. Chỉ đặt khi đã thay hết dữ liệu mẫu và nhận giao hàng thật; đồng thời xóa `PAYMENT_DEMO`.
+- **Biến trên Vercel:** `ADMIN_EMAIL`, `ADMIN_PASSWORD` (chỉ dùng lúc nạp dữ liệu lần đầu), `SITE_URL`, `PAYMENT_DEMO`, `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN` (hai biến sau do Vercel tự gắn). Đổi biến xong phải deploy lại. Muốn đổi mật khẩu quản trị thì đổi trong mục Tài khoản trên web.
+- **Deploy:** trong `web/`, chạy `npx.cmd vercel deploy --prod`. Đẩy lên GitHub không tự deploy.
+- **Email** chưa gửi được cho tới khi đặt `SMTP_URL` và `MAIL_FROM`.
+- Không có Turso, web trên Vercel dùng thư mục tạm: giỏ hàng, đăng nhập và đơn lúc có lúc mất.
 - Báo `TEAM_ACCESS_REQUIRED` khi deploy: nối tài khoản GitHub của chủ dự án vào Vercel tại https://vercel.com/account/settings/authentication rồi deploy lại.

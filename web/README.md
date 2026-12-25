@@ -37,6 +37,6 @@ Cấu hình tùy chọn: chép `env.example` thành `.env`. Khi phát triển m�
 
 ## Đưa lên mạng
 
-- Cần máy chủ chạy Node lâu dài với ổ đĩa bền vững (VPS, hoặc container có volume), chạy **một** tiến trình, có HTTPS. Vercel và các nền tảng serverless không giữ được file SQLite.
+- Cần máy chủ chạy Node lâu dài với ổ đĩa bền vững (VPS, hoặc container có volume), chạy **một** tiến trình, có HTTPS. Vercel không giữ được file SQLite nên phải dùng Turso, xem `docs/trien-khai.md`.
 - Đặt `SITE_URL`, `SMTP_URL`, `MAIL_FROM`, `BANK_*`. Sao lưu `data/` định kỳ (dùng `VACUUM INTO` hoặc dừng ứng dụng trước khi chép).
 - Chưa có: cổng VNPay/MoMo thật, API GHN/GHTK (phí đang cố định), hoàn tiền tự động.

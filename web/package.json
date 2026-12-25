@@ -10,10 +10,11 @@
     "typecheck": "next typegen && tsc --noEmit",
     "db:seed": "node --env-file-if-exists=.env scripts/seed.mjs",
     "tai-khoan": "node --env-file-if-exists=.env scripts/account.mjs",
-    "build:demo": "node scripts/build-demo.mjs"
+    "build:vercel": "node scripts/build-vercel.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.2",
+    "libsql": "^0.5.29",
     "lucide-react": "^1.96.0",
     "motion": "^15.0.3",
     "next": "16.5.3",
