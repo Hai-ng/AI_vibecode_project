@@ -50,3 +50,5 @@ if (!d.prepare("SELECT 1 FROM users WHERE role='admin'").get()) {
   console.log(`\nTài khoản quản trị:\n  Email:    ${email}\n  Mật khẩu: ${process.env.ADMIN_PASSWORD ? "(lấy từ ADMIN_PASSWORD)" : pw}\nMật khẩu chỉ hiện một lần. Quên thì chạy: npm run tai-khoan -- ${email} admin`);
 }
 d.exec("COMMIT");
+d.exec("PRAGMA wal_checkpoint(TRUNCATE)");
+d.close();

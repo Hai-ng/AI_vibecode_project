@@ -42,3 +42,6 @@ next-env.d.ts
 
 # dữ liệu cửa hàng (SQLite, ảnh tải lên)
 /data
+
+# dữ liệu mẫu tạo lúc build bản xem thử
+/db/demo

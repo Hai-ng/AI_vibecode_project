@@ -79,3 +79,13 @@ Chép thêm `data/uploads` và cất bản sao ở máy khác. Bản sao chứa 
 | Đăng nhập xong vẫn bị hỏi đăng nhập | Đang dùng bản build qua HTTP. Dùng HTTPS |
 | "database is locked" | Đóng DB Browser hoặc lưu thay đổi đang mở |
 | Quên mật khẩu quản trị | `npm run tai-khoan -- email admin` |
+
+## Bản xem thử trên Vercel
+Địa chỉ: https://vibeweb-foxshop.vercel.app (dự án `vibeweb-foxshop`). Chỉ để xem giao diện, **không dùng để bán hàng**.
+
+- Khi có biến `VERCEL=1` hoặc `DEMO=1`, web dùng thư mục tạm và chép dữ liệu mẫu `web/db/demo/shop.db` (tạo lúc build) vào đó. Mỗi trang cho khách có dòng báo bản xem thử, và web chặn công cụ tìm kiếm.
+- Vercel có thể chạy nhiều máy chủ cùng lúc, mỗi máy có dữ liệu riêng. Vì vậy giỏ hàng, đăng nhập và đơn hàng lúc có lúc mất. Xem sản phẩm, lọc, đọc bài thì bình thường.
+- Muốn bán thật trên Vercel phải chuyển sang cơ sở dữ liệu và nơi lưu ảnh dùng chung qua mạng, hoặc đưa web lên VPS theo các bước ở trên.
+- Biến trên Vercel: `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `SITE_URL`, `PAYMENT_DEMO`. Đổi biến xong phải deploy lại.
+- Deploy lại: trong `web/`, chạy `npx.cmd vercel deploy --prod`. Đẩy lên GitHub không tự deploy.
+- Báo `TEAM_ACCESS_REQUIRED` khi deploy: nối tài khoản GitHub của chủ dự án vào Vercel tại https://vercel.com/account/settings/authentication rồi deploy lại.

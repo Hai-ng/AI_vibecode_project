@@ -4,6 +4,7 @@ import { MiniCart } from "@/components/mini-cart";
 import { Nav } from "@/components/nav";
 import { currentUser } from "@/lib/auth";
 import { CATEGORY, HOTLINE, POLICIES } from "@/lib/content";
+import { demo } from "@/lib/config";
 import { drawArt } from "@/lib/art";
 import { vnd } from "@/lib/format";
 import { categories, myCart, wished } from "@/lib/shop";
@@ -17,6 +18,7 @@ export default async function ShopLayout({ children }: { children: React.ReactNo
   return (
     <>
       <a className="skip" href="#main">Đến nội dung chính</a>
+      {demo() && <p className="demo" role="note">Bản xem thử: giỏ hàng, đăng nhập và đặt hàng chưa ổn định, đơn hàng không được xử lý. Vui lòng không nhập thông tin thật.</p>}
       <header className="top">
         <Nav links={links}>
           <Link className="logo" href="/" aria-label="Fox Shop, trang chủ"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#16233f" /><path d="M7 7l9 6h8l9-6-1 15-12 12L8 22z" fill="#f26a1b" /><path d="M8 22l7-2 5 8 5-8 7 2-12 12z" fill="#fff" /><path d="M10 11l4.500 3-3.500 3zM30 11l-4.500 3 3.500 3z" fill="#16233f" /><circle cx="15.200" cy="19" r="1.500" fill="#16233f" /><circle cx="24.800" cy="19" r="1.500" fill="#16233f" /><path d="M17.800 31h4.400L20 34z" fill="#16233f" /></svg><b>Fox Shop</b></Link>

@@ -1,15 +1,20 @@
 import "server-only";
-import { mkdirSync, readFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { DatabaseSync, type SQLInputValue } from "node:sqlite";
+import { demo } from "./config";
 
-export const dataDir = () => path.resolve(/* turbopackIgnore: true */ process.cwd(), process.env.DATA_DIR || "data");
+// Bản xem thử chạy nơi không có ổ đĩa cố định: dùng thư mục tạm, dữ liệu mất khi máy chủ khởi động lại
+export const dataDir = () => demo() ? path.join(tmpdir(), "foxshop") : path.resolve(/* turbopackIgnore: true */ process.cwd(), process.env.DATA_DIR || "data");
 
 const store = globalThis as unknown as { scDb?: DatabaseSync };
 export const db = () => {
   if (!store.scDb) {
     mkdirSync(dataDir(), { recursive: true });
-    const d = new DatabaseSync(path.join(dataDir(), "shop.db"));
+    const file = path.join(dataDir(), "shop.db"), sample = path.join(process.cwd(), "db", "demo", "shop.db");
+    if (demo() && !existsSync(file)) copyFileSync(sample, file);
+    const d = new DatabaseSync(file);
     d.exec("PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000;");
     d.exec(readFileSync(path.join(process.cwd(), "db", "schema.sql"), "utf8"));
     store.scDb = d;

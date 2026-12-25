@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Archivo, Be_Vietnam_Pro } from "next/font/google";
-import { siteUrl } from "@/lib/config";
+import { demo, siteUrl } from "@/lib/config";
 import "@/styles/base.css";
 import "@/styles/layout.css";
 import "@/styles/sections.css";
@@ -12,6 +12,7 @@ const head = Archivo({ axes: ["wdth"], subsets: ["latin", "vietnamese"], variabl
 const body = Be_Vietnam_Pro({ weight: ["400", "500", "600"], subsets: ["latin", "vietnamese"], variable: "--body" });
 
 export const metadata: Metadata = {
+  ...(demo() && { robots: { index: false } }),
   metadataBase: new URL(siteUrl()),
   title: { default: "Fox Shop: vợt, giày, phụ kiện cầu lông", template: "%s | Fox Shop" },
   description: "Vợt, giày, balo và phụ kiện cầu lông. Đan cước theo yêu cầu, tư vấn theo trình độ và lối chơi.",

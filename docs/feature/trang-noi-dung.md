@@ -45,5 +45,6 @@ Giới thiệu cửa hàng và dẫn khách tới sản phẩm.
 | Ngày | Thay đổi |
 |---|---|
 | 2026-12-25 | Viết tài liệu cho tính năng đã có |
+| 2026-12-25 | Thêm dòng báo "Bản xem thử" khi chạy trên Vercel, xem `docs/trien-khai.md` |
 | 2026-12-25 | Đổi tên cửa hàng từ "Sân Cầu" thành "Fox Shop", logo đầu cáo, bảng màu xanh đêm và cam; tên mới áp dụng ở logo, tiêu đề trang, chân trang, tên chi nhánh và trang quản trị |
 | 2026-12-25 | Làm mới giao diện: banner vợt 3D thay banner tự chuyển, ô danh mục lớn nhỏ, đếm ngược flash sale, thử mức căng cước |
